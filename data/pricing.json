@@ -23,7 +23,7 @@
       "name": "Stripe Managed Payments",
       "shortName": "Stripe Managed",
       "tagline": "Official Stripe MoR migration path (1.5% promo until Dec 1, 2027, then 3.5% + card fees)",
-      "officialPricingUrl": "https://www.lemonsqueezy.com/migration",
+      "officialPricingUrl": "https://docs.stripe.com/payments/managed-payments",
       "lastVerified": "2026-12-30",
       "pricingModel": "stripe-managed-promo",
       "promoMorPct": 0.015,

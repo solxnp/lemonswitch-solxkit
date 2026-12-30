@@ -33,7 +33,7 @@
     },
     "stripe-managed": {
       "ctaLabel": "Read Stripe Managed Payments Docs",
-      "url": "https://www.lemonsqueezy.com/migration",
+      "url": "https://docs.stripe.com/payments/managed-payments",
       "network": "Direct (Official Path)",
       "isSponsored": false,
       "isPlaceholder": false

@@ -182,7 +182,7 @@ test('Generated static HTML pages satisfy strict CSP (zero inline styles), Analy
   const paddleHtml = fs.readFileSync(path.join(ROOT, 'migrate/paddle.html'), 'utf8');
   assert.doesNotMatch(paddleHtml, /paddle\.com\/pricing"[^>]*sponsored/);
   const smpHtml = fs.readFileSync(path.join(ROOT, 'migrate/stripe-managed.html'), 'utf8');
-  assert.doesNotMatch(smpHtml, /lemonsqueezy\.com\/migration"[^>]*sponsored/);
+  assert.doesNotMatch(smpHtml, /docs\.stripe\.com\/payments\/managed-payments"[^>]*sponsored/);
 
   const sitemap = fs.readFileSync(path.join(ROOT, 'sitemap.xml'), 'utf8');
   assert.equal((sitemap.match(/<loc>/g) || []).length, htmlFiles.length);
