@@ -1,0 +1,269 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="referrer" content="strict-origin-when-cross-origin">
+  <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' https://static.cloudflareinsights.com; style-src 'self'; img-src 'self' data:; font-src 'self'; connect-src 'self' https://cloudflareinsights.com; object-src 'none'; base-uri 'self'; form-action 'self'">
+  <title>Migrate Lemon Squeezy to Creem.io (2027) — Fees, PayPal Audit &amp; Webhooks | LemonSwitch</title>
+  <meta name="description" content="Calculate 24-month fees, audit PayPal subscriber churn locally, and convert Lemon Squeezy webhooks to Creem.io before March 31, 2027.">
+  <link rel="canonical" href="https://lemonswitch.solxkit.com/migrate/creem.html">
+  <meta property="og:title" content="Migrate Lemon Squeezy to Creem.io (2027) — Fees, PayPal Audit &amp; Webhooks | LemonSwitch">
+  <meta property="og:description" content="Calculate 24-month fees, audit PayPal subscriber churn locally, and convert Lemon Squeezy webhooks to Creem.io before March 31, 2027.">
+  <meta property="og:type" content="website">
+  <meta property="og:url" content="https://lemonswitch.solxkit.com/migrate/creem.html">
+  <link rel="icon" type="image/svg+xml" href="../assets/favicon.svg">
+  <link rel="stylesheet" href="../assets/css/styles.css">
+</head>
+<body>
+  <div class="shutdown-strip">
+    Lemon Squeezy permanently stops processing payments &amp; renewals on March 31, 2027 (official target start: mid-January 2027). Compare bundled fees, audit PayPal churn locally &amp; translate webhooks below.
+  </div>
+  <header class="site-header">
+    <div class="container header-inner">
+      <a class="brand" href="../">
+        <img src="../assets/favicon.svg" alt="LemonSwitch" width="26" height="26">
+        <span>LemonSwitch</span>
+      </a>
+      <nav class="nav-links" aria-label="Primary navigation">
+        <a href="../#calculator">MoR + Affiliate Calculator</a>
+        <a href="../#csv-auditor">PayPal CSV Auditor</a>
+        <a href="../#webhook-migrator">Webhook Migrator</a>
+        <a href="../#guides">Guides</a>
+        <a href="../methodology.html">Methodology</a>
+        <a href="../disclosure.html">Disclosure</a>
+      </nav>
+    </div>
+  </header>
+  <main class="container">
+    
+  <section class="hero">
+    <span class="eyebrow">Migration Playbook &middot; Verified 2026-12-30</span>
+    <h1>Migrate from Lemon Squeezy to Creem.io (2027 Guide)</h1>
+    <p class="hero-sub">Flat 3.9% + $0.40 MoR with zero international card surcharge, built-in license keys &amp; affiliate split. Global micro-SaaS and Chrome extension founders outside Stripe Managed&#39;s 37 countries who want lowest flat headline fees and built-in licenses.</p>
+    <div class="action-row hero-actions">
+      <a class="btn btn-primary" href="https://www.creem.io/?ref=lemonswitch" target="_blank" rel="noopener noreferrer sponsored">Explore Creem.io (3.9% + $0.40)</a>
+      <a class="btn btn-secondary" href="https://www.creem.io/pricing" target="_blank" rel="noopener noreferrer">Official Pricing Source</a>
+    </div>
+    <div class="disclosure-bar">Independent Lemon Squeezy shutdown cost estimator, local CSV PayPal churn auditor &amp; webhook migrator. We may earn a partner commission when you sign up through affiliate links on this site, at no extra cost to you. Rankings are sorted strictly by calculated 24-month bundled cost across eligible providers.</div>
+  </section>
+  <section class="card">
+    <h2>Key Migration Caveats for Creem.io</h2>
+    <ul>
+      <li>Bank wire payouts charge $7 or 1% (whichever is higher) — batch withdrawals above $700 to hold payout cost at 1%.</li><li>Built-in affiliate program charges roughly +2% on affiliate-referred sales instead of a fixed monthly SaaS subscription.</li><li>Rate applies to total checkout amount including tax.</li>
+      <li><strong>Country Coverage:</strong> Global MoR (100+ supported merchant countries, Wise &amp; bank wire payouts)</li>
+      <li><strong>Webhook Verification:</strong> <code>creem-signature</code> (HMAC-SHA256 hex digest over raw request body)</li>
+    </ul>
+  </section>
+  
+  <div id="lemonswitch-app" data-base=".." data-compare="" data-provider="creem">
+    <section id="calculator" class="card">
+      <h2>1. 24-Month MoR + Affiliate Replacement Cost Calculator</h2>
+      <p class="card-lead">Model your true 12-month and 24-month take-home across Polar.sh, Creem.io, Paddle, Dodo Payments, and Stripe Managed Payments (including the Dec 1, 2027 promo cliff from 1.5% to 3.5% and missing affiliate tooling).</p>
+      <div class="controls-grid">
+        <div class="field">
+          <label for="monthlyRevInput">Monthly Gross Sales (USD)</label>
+          <input type="number" id="monthlyRevInput" min="0" max="5000000" step="100" value="5000">
+        </div>
+        <div class="field">
+          <label for="aovInput">Average Order Value (USD)</label>
+          <input type="number" id="aovInput" min="1" max="50000" step="1" value="29">
+        </div>
+        <div class="field">
+          <label for="intlPctInput">Non-US International Card Share (%)</label>
+          <input type="number" id="intlPctInput" min="0" max="100" value="45">
+        </div>
+        <div class="field">
+          <label for="paypalPctInput">PayPal Checkout Share (%)</label>
+          <input type="number" id="paypalPctInput" min="0" max="100" value="15">
+        </div>
+        <div class="field">
+          <label for="taxPctInput">Average Buyer VAT/Tax (%)</label>
+          <input type="number" id="taxPctInput" min="0" max="30" value="8">
+        </div>
+        <div class="field">
+          <label for="affRevPctInput">Affiliate-Driven Revenue (%)</label>
+          <input type="number" id="affRevPctInput" min="0" max="100" value="20">
+        </div>
+        <div class="field">
+          <label for="affToolSelect">Affiliate Replacement Tool</label>
+          <select id="affToolSelect">
+            <option value="cheapest">Auto-pick lowest cost</option>
+            <option value="dub">Dub Partners (Official LS path)</option>
+            <option value="firstpromoter">FirstPromoter ($49/mo starter)</option>
+            <option value="rewardful">Rewardful ($49/mo starter)</option>
+          </select>
+        </div>
+        <div class="field">
+          <label for="billingCycleSelect">Affiliate SaaS Billing</label>
+          <select id="billingCycleSelect">
+            <option value="annual">Annual (discounted)</option>
+            <option value="monthly">Monthly</option>
+          </select>
+        </div>
+      </div>
+      <div class="checkbox-row">
+        <label><input type="checkbox" id="needsAffCheck" checked> Replace Lemon Squeezy Built-in Affiliates</label>
+        <label><input type="checkbox" id="needsLicenseCheck" checked> Need Native License Keys</label>
+        <label><input type="checkbox" id="smpEligibleCheck" checked> Business located in ~37 Stripe Managed countries</label>
+      </div>
+      <div id="calcSummaryBanner" class="summary-banner" aria-live="polite">Calculating bundled MoR + affiliate costs...</div>
+      <div class="table-wrap">
+        <table class="results-table">
+          <thead>
+            <tr>
+              <th>MoR Provider &amp; Tier</th>
+              <th>Affiliate Bundle &amp; Gaps</th>
+              <th>Year 1 Total</th>
+              <th>Year 2 Total</th>
+              <th>24-Month Total</th>
+              <th>Next Step</th>
+            </tr>
+          </thead>
+          <tbody id="calcTableBody"></tbody>
+        </table>
+      </div>
+      <p class="small-note">Pricing verified 2026-12-30. Rankings sort strictly by lowest 24-month bundled cost across eligible providers (assumes 25% avg affiliate commission rate for payout-fee estimation).</p>
+      <h3 class="sub-heading">Standalone Affiliate Replacements (Required for Stripe Managed, Polar &amp; Paddle)</h3>
+      <div id="affCompareGrid" class="aff-grid"></div>
+    </section>
+
+    <section id="csv-auditor" class="card">
+      <h2>2. Local Subscription CSV PayPal Churn Auditor (100% Browser RAM)</h2>
+      <p class="card-lead">PayPal subscriptions on Lemon Squeezy will NOT transfer automatically to Stripe Managed Payments or other MoRs. Drop your exported Lemon Squeezy subscriptions CSV here — zero customer data ever leaves your browser.</p>
+      <div class="dropzone">
+        <div class="action-row">
+          <label for="csvFileInput" class="sr-only">Upload Lemon Squeezy subscriptions CSV file</label>
+          <input type="file" id="csvFileInput" accept=".csv,text/csv" aria-label="Upload Lemon Squeezy subscriptions CSV file">
+          <button type="button" id="loadSampleCsvBtn" class="btn btn-secondary btn-sm">Load Redacted Sample CSV</button>
+          <button type="button" id="runCsvAuditBtn" class="btn btn-primary btn-sm">Audit PayPal Churn Locally</button>
+        </div>
+        <div class="field">
+          <label for="csvTextarea">Or paste CSV rows directly (customer emails are masked in output)</label>
+          <textarea id="csvTextarea" rows="5" placeholder="id,customer_email,status,payment_method,card_brand,total,billing_interval,currency,renews_at"></textarea>
+        </div>
+      </div>
+      <div id="csvAuditError" class="error-msg hidden" role="alert"></div>
+      <div id="csvAuditOutput" class="hidden">
+        <div id="csvAuditWarn" class="warn-msg hidden" role="status"></div>
+        <div id="csvAuditStats" class="countdown-grid stats-spaced"></div>
+        <div class="action-row">
+          <button type="button" id="downloadRecoveryCsvBtn" class="btn btn-primary btn-sm">Download Masked Recovery CSV</button>
+          <button type="button" id="copyRecoveryEmailBtn" class="btn btn-secondary btn-sm">Copy PayPal Outreach Email</button>
+        </div>
+        <div class="table-wrap">
+          <table class="results-table">
+            <thead>
+              <tr>
+                <th>Subscription ID</th>
+                <th>Masked Customer</th>
+                <th>Status</th>
+                <th>Monthly MRR</th>
+                <th>Next Renewal</th>
+              </tr>
+            </thead>
+            <tbody id="csvPaypalTableBody"></tbody>
+          </table>
+        </div>
+        <h3 class="email-heading">Ready-to-Send PayPal Card-Switch Email Template</h3>
+        <pre id="recoveryEmailPre" class="code-block"></pre>
+      </div>
+    </section>
+
+    <section id="webhook-migrator" class="card">
+      <h2>3. Multi-Platform Webhook Event &amp; Signature Code Migrator</h2>
+      <p class="card-lead">Paste your existing Lemon Squeezy <code>X-Signature</code> webhook handler (or leave blank for all 6 core events) to generate verified Node.js or Python FastAPI replacement code with constant-time HMAC checks and replay-window guards.</p>
+      <div class="controls-grid">
+        <div class="field">
+          <label for="whProviderSelect">Target MoR Provider</label>
+          <select id="whProviderSelect">
+            <option value="polar">Polar.sh (Standard Webhooks)</option>
+            <option value="stripe-managed">Stripe Managed Payments</option>
+            <option value="creem">Creem.io</option>
+            <option value="paddle">Paddle Billing</option>
+            <option value="dodo-payments">Dodo Payments</option>
+          </select>
+        </div>
+        <div class="field">
+          <label for="whLangSelect">Backend Runtime</label>
+          <select id="whLangSelect">
+            <option value="node">Node.js (Express / Next.js)</option>
+            <option value="python">Python (FastAPI)</option>
+          </select>
+        </div>
+      </div>
+      <div class="field">
+        <label for="whSourceInput">Optional: Paste legacy Lemon Squeezy webhook code to auto-detect used events</label>
+        <textarea id="whSourceInput" rows="3" placeholder="if (eventName === 'order_created') ... else if (eventName === 'subscription_cancelled') ..."></textarea>
+      </div>
+      <div class="action-row">
+        <button type="button" id="copyWhCodeBtn" class="btn btn-primary btn-sm">Copy Generated Handler</button>
+        <span id="whNoteOutput" class="small-note"></span>
+      </div>
+      <pre id="whCodeOutput" class="code-block"></pre>
+    </section>
+  </div>
+  
+  
+  <section id="guides" class="card">
+    <h2>Lemon Squeezy Migration Playbooks &amp; Head-to-Head Comparisons</h2>
+    <p class="card-lead">Every guide includes the live 24-month calculator, local PayPal CSV auditor, and webhook code migrator.</p>
+    <div class="guide-grid">
+      
+    <a class="guide-card" href="../migrate/stripe-managed.html">
+      <h3>Migrate Lemon Squeezy → Stripe Managed</h3>
+      <p>Official Stripe MoR migration path (1.5% promo until Dec 1, 2027, then 3.5% + card fees)</p>
+    </a>
+    <a class="guide-card" href="../migrate/polar.html">
+      <h3>Migrate Lemon Squeezy → Polar.sh</h3>
+      <p>Developer-first MoR with tiered volume plans, native license keys &amp; GitHub/Discord benefits</p>
+    </a>
+    <a class="guide-card" href="../migrate/creem.html">
+      <h3>Migrate Lemon Squeezy → Creem.io</h3>
+      <p>Flat 3.9% + $0.40 MoR with zero international card surcharge, built-in license keys &amp; affiliate split</p>
+    </a>
+    <a class="guide-card" href="../migrate/paddle.html">
+      <h3>Migrate Lemon Squeezy → Paddle</h3>
+      <p>All-inclusive 5% + $0.50 enterprise-grade MoR with native PayPal &amp; zero international surcharges</p>
+    </a>
+    <a class="guide-card" href="../migrate/dodo-payments.html">
+      <h3>Migrate Lemon Squeezy → Dodo Payments</h3>
+      <p>4% + $0.40 MoR built for global &amp; India/emerging-market SaaS founders with native license keys</p>
+    </a>
+      <a class="guide-card" href="../migrate/affiliates-dub-firstpromoter-rewardful.html">
+        <h3>Replace Lemon Squeezy Built-in Affiliates</h3>
+        <p>Compare Dub Partners (official recommendation), FirstPromoter, and Rewardful before March 31, 2027.</p>
+      </a>
+      
+    <a class="guide-card" href="../compare/polar-vs-paddle.html">
+      <h3>Polar.sh vs Paddle (2027): Best Lemon Squeezy Shutdown Alternative</h3>
+      <p>Compare 24-month Merchant of Record fees, international card surcharges, PayPal coverage, and license key support between Polar.sh and Paddle.</p>
+    </a>
+    <a class="guide-card" href="../compare/polar-vs-stripe-managed.html">
+      <h3>Polar.sh vs Stripe Managed Payments (2027): Watch the Dec 2027 Promo Cliff</h3>
+      <p>Side-by-side 24-month cost breakdown comparing Stripe Managed Payments 1.5% promo -&gt; 3.5% standard jump against Polar.sh tiered MoR pricing.</p>
+    </a>
+    <a class="guide-card" href="../compare/dub-vs-firstpromoter-vs-rewardful.html">
+      <h3>Dub Partners vs FirstPromoter vs Rewardful (2027): Replacing Lemon Squeezy Affiliates</h3>
+      <p>Stripe Managed Payments drops built-in affiliates. Compare Dub Partners, FirstPromoter, and Rewardful monthly fees and payout cuts.</p>
+    </a>
+    </div>
+  </section>
+  </main>
+  <footer class="site-footer">
+    <div class="container footer-inner">
+      <div>
+        <strong>LemonSwitch</strong> by SolxKit &middot; Independent Lemon Squeezy Shutdown Migration Toolkit &middot; Pricing verified 2026-12-30
+      </div>
+      <div class="footer-links">
+        <a href="../">Toolkit Hub</a>
+        <a href="../methodology.html">Methodology</a>
+        <a href="../disclosure.html">FTC Disclosure &amp; Privacy</a>
+        <a href="../sitemap.xml">Sitemap</a>
+      </div>
+    </div>
+  </footer>
+  <script type="module" src="../assets/js/app.js"></script>
+  <!-- Cloudflare Web Analytics --><script type='module' src='https://static.cloudflareinsights.com/beacon.min.js' data-cf-beacon='{"token": "4a81bf0c6f8843b5af100f5c91f4832d"}'></script><!-- End Cloudflare Web Analytics -->
+</body>
+</html>

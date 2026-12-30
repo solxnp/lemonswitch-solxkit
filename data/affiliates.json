@@ -1,0 +1,63 @@
+{
+  "schemaVersion": "2026.12.1",
+  "disclosureText": "Independent Lemon Squeezy shutdown cost estimator, local CSV PayPal churn auditor & webhook migrator. We may earn a partner commission when you sign up through affiliate links on this site, at no extra cost to you. Rankings are sorted strictly by calculated 24-month bundled cost across eligible providers.",
+  "instructionsForOwner": "Replace placeholder referral URLs below once approved for Dub Partners (30% 12m), Polar.sh (25%-30% via Dub), FirstPromoter (25%-35% 12m -> Wise), Rewardful (25% 12m), then run npm run build.",
+  "links": {
+    "polar": {
+      "ctaLabel": "Explore Polar.sh ($0/mo Starter)",
+      "url": "https://polar.sh/?ref=lemonswitch",
+      "network": "Polar Dub Partners (25%-30% 12m recurring)",
+      "isSponsored": true,
+      "isPlaceholder": true
+    },
+    "creem": {
+      "ctaLabel": "Explore Creem.io (3.9% + $0.40)",
+      "url": "https://www.creem.io/?ref=lemonswitch",
+      "network": "Partner / Referral",
+      "isSponsored": true,
+      "isPlaceholder": true
+    },
+    "paddle": {
+      "ctaLabel": "Compare Paddle MoR",
+      "url": "https://www.paddle.com/pricing",
+      "network": "Direct (No Affiliate)",
+      "isSponsored": false,
+      "isPlaceholder": false
+    },
+    "dodo-payments": {
+      "ctaLabel": "Explore Dodo Payments",
+      "url": "https://dodopayments.com/pricing",
+      "network": "Direct (No Affiliate)",
+      "isSponsored": false,
+      "isPlaceholder": false
+    },
+    "stripe-managed": {
+      "ctaLabel": "Read Stripe Managed Payments Docs",
+      "url": "https://www.lemonsqueezy.com/migration",
+      "network": "Direct (Official Path)",
+      "isSponsored": false,
+      "isPlaceholder": false
+    },
+    "dub": {
+      "ctaLabel": "Migrate Affiliates to Dub Partners",
+      "url": "https://dub.co/partners?ref=lemonswitch",
+      "network": "Dub Partners (30% recurring 12m)",
+      "isSponsored": true,
+      "isPlaceholder": true
+    },
+    "firstpromoter": {
+      "ctaLabel": "Try FirstPromoter (14-Day Free Trial)",
+      "url": "https://firstpromoter.com/?ref=lemonswitch",
+      "network": "FirstPromoter Affiliate (25%-35% 12m -> Wise)",
+      "isSponsored": true,
+      "isPlaceholder": true
+    },
+    "rewardful": {
+      "ctaLabel": "Try Rewardful (14-Day Free Trial)",
+      "url": "https://www.rewardful.com/?ref=lemonswitch",
+      "network": "Rewardful Affiliate (25% 12m)",
+      "isSponsored": true,
+      "isPlaceholder": true
+    }
+  }
+}

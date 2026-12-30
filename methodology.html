@@ -1,0 +1,78 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="referrer" content="strict-origin-when-cross-origin">
+  <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' https://static.cloudflareinsights.com; style-src 'self'; img-src 'self' data:; font-src 'self'; connect-src 'self' https://cloudflareinsights.com; object-src 'none'; base-uri 'self'; form-action 'self'">
+  <title>Methodology &amp; Official Pricing Sources | LemonSwitch</title>
+  <meta name="description" content="Exact formulas, tax-base assumptions, and verified official pricing references behind LemonSwitch.">
+  <link rel="canonical" href="https://lemonswitch.solxkit.com/methodology.html">
+  <meta property="og:title" content="Methodology &amp; Official Pricing Sources | LemonSwitch">
+  <meta property="og:description" content="Exact formulas, tax-base assumptions, and verified official pricing references behind LemonSwitch.">
+  <meta property="og:type" content="website">
+  <meta property="og:url" content="https://lemonswitch.solxkit.com/methodology.html">
+  <link rel="icon" type="image/svg+xml" href="./assets/favicon.svg">
+  <link rel="stylesheet" href="./assets/css/styles.css">
+</head>
+<body>
+  <div class="shutdown-strip">
+    Lemon Squeezy permanently stops processing payments &amp; renewals on March 31, 2027 (official target start: mid-January 2027). Compare bundled fees, audit PayPal churn locally &amp; translate webhooks below.
+  </div>
+  <header class="site-header">
+    <div class="container header-inner">
+      <a class="brand" href="./">
+        <img src="./assets/favicon.svg" alt="LemonSwitch" width="26" height="26">
+        <span>LemonSwitch</span>
+      </a>
+      <nav class="nav-links" aria-label="Primary navigation">
+        <a href="./#calculator">MoR + Affiliate Calculator</a>
+        <a href="./#csv-auditor">PayPal CSV Auditor</a>
+        <a href="./#webhook-migrator">Webhook Migrator</a>
+        <a href="./#guides">Guides</a>
+        <a href="./methodology.html">Methodology</a>
+        <a href="./disclosure.html">Disclosure</a>
+      </nav>
+    </div>
+  </header>
+  <main class="container">
+    
+  <section class="hero">
+    <span class="eyebrow">Transparent Methodology &middot; Verified 2026-12-30</span>
+    <h1>Calculation Methodology &amp; Official Pricing Sources</h1>
+    <p class="hero-sub">How LemonSwitch computes 12-month and 24-month Merchant of Record + affiliate costs, models VAT-inclusive fee bases, and audits subscription CSVs locally.</p>
+  </section>
+  <section class="card">
+    <h2>Pricing Formulas &amp; Modeling Assumptions</h2>
+    <ul>
+      <li><strong>Order count:</strong> <code>monthlyRevenueUsd / aovUsd</code> (0 when revenue is 0).</li>
+      <li><strong>Tax-inclusive fee base:</strong> For MoRs that assess fees on total checkout amount including VAT/GST (Lemon Squeezy, Stripe Managed Payments, Polar.sh, Creem.io, Dodo Payments), percentage fees multiply against <code>monthlyRevenueUsd × (1 + avgTaxPct / 100)</code>.</li>
+      <li><strong>Subscription surcharge consistency:</strong> Both the legacy Lemon Squeezy baseline and Dodo Payments include their published +0.5% subscription billing surcharge across SaaS recurring volume.</li>
+      <li><strong>Stripe Managed Payments Promo Cliff:</strong> Models 11 promotional months at 1.5% MoR fee + 1 standard month at 3.5% in Year 1 (until Dec 1, 2027), and 12 full months at 3.5% in Year 2, plus standard Stripe card processing (2.9% + $0.30 + 1.5% non-US international surcharge).</li>
+      <li><strong>Polar.sh Tier Auto-Selection:</strong> Automatically picks the lowest total monthly cost across Starter ($0 + 5% + $0.50), Pro ($20 + 3.8% + $0.40), Growth ($100 + 3.6% + $0.35), and Scale ($400 + 3.4% + $0.30), plus +1.5% non-US international card fee.</li>
+      <li><strong>Creem.io &amp; Dodo Payout Fees:</strong> Creem models its published bank payout fee (<code>max($7, 1%)</code>) and built-in affiliate revenue split (+2% on affiliate-referred sales instead of a fixed monthly SaaS fee). Dodo Payments models its $5 payout fee when monthly volume is under $1,000.</li>
+      <li><strong>Affiliate Bundling:</strong> Assumes a 25% average partner commission rate to estimate Dub Partners' 5% payout fee and tier caps. Providers without native affiliates bundle your selected standalone tool (Dub Partners, FirstPromoter, or Rewardful). Volumes exceeding a tool's highest public tier are flagged as requiring a custom enterprise quote.</li>
+    </ul>
+  </section>
+  <section class="card">
+    <h2>Verified Official Sources (2026-12-30)</h2>
+    <ul><li><strong>Stripe Managed Payments:</strong> <a href="https://www.lemonsqueezy.com/migration" target="_blank" rel="noopener noreferrer">https://www.lemonsqueezy.com/migration</a> (verified 2026-12-30)</li><li><strong>Polar.sh:</strong> <a href="https://polar.sh/docs/merchant-of-record/fees" target="_blank" rel="noopener noreferrer">https://polar.sh/docs/merchant-of-record/fees</a> (verified 2026-12-30)</li><li><strong>Creem.io:</strong> <a href="https://www.creem.io/pricing" target="_blank" rel="noopener noreferrer">https://www.creem.io/pricing</a> (verified 2026-12-30)</li><li><strong>Paddle:</strong> <a href="https://www.paddle.com/pricing" target="_blank" rel="noopener noreferrer">https://www.paddle.com/pricing</a> (verified 2026-12-30)</li><li><strong>Dodo Payments:</strong> <a href="https://dodopayments.com/pricing" target="_blank" rel="noopener noreferrer">https://dodopayments.com/pricing</a> (verified 2026-12-30)</li><li><strong>Dub Partners (Dub.co):</strong> <a href="https://dub.co/pricing" target="_blank" rel="noopener noreferrer">https://dub.co/pricing</a> (verified 2026-12-30)</li><li><strong>FirstPromoter:</strong> <a href="https://firstpromoter.com/pricing" target="_blank" rel="noopener noreferrer">https://firstpromoter.com/pricing</a> (verified 2026-12-30)</li><li><strong>Rewardful:</strong> <a href="https://www.rewardful.com/pricing" target="_blank" rel="noopener noreferrer">https://www.rewardful.com/pricing</a> (verified 2026-12-30)</li></ul>
+  </section>
+  </main>
+  <footer class="site-footer">
+    <div class="container footer-inner">
+      <div>
+        <strong>LemonSwitch</strong> by SolxKit &middot; Independent Lemon Squeezy Shutdown Migration Toolkit &middot; Pricing verified 2026-12-30
+      </div>
+      <div class="footer-links">
+        <a href="./">Toolkit Hub</a>
+        <a href="./methodology.html">Methodology</a>
+        <a href="./disclosure.html">FTC Disclosure &amp; Privacy</a>
+        <a href="./sitemap.xml">Sitemap</a>
+      </div>
+    </div>
+  </footer>
+  <script type="module" src="./assets/js/app.js"></script>
+  <!-- Cloudflare Web Analytics --><script type='module' src='https://static.cloudflareinsights.com/beacon.min.js' data-cf-beacon='{"token": "4a81bf0c6f8843b5af100f5c91f4832d"}'></script><!-- End Cloudflare Web Analytics -->
+</body>
+</html>

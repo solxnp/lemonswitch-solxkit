@@ -1,0 +1,215 @@
+{
+  "schemaVersion": "2026.12.1",
+  "siteName": "LemonSwitch",
+  "siteUrl": "https://lemonswitch.solxkit.com",
+  "lastVerified": "2026-12-30",
+  "shutdownDate": "2027-03-31",
+  "recommendedStartDate": "2027-01-15",
+  "promoEndDate": "2027-12-01",
+  "baseline": {
+    "id": "lemon-squeezy",
+    "name": "Lemon Squeezy (Shutting Down)",
+    "basePct": 0.05,
+    "fixedFeeUsd": 0.5,
+    "intlSurchargePct": 0.015,
+    "paypalSurchargePct": 0.015,
+    "subscriptionSurchargePct": 0.005,
+    "appliesToGrossWithTax": true,
+    "notes": "New sign-ups closed Nov 16, 2026. Transaction processing & renewals permanently end March 31, 2027. Includes built-in affiliates, license keys, and digital file hosting."
+  },
+  "providers": {
+    "stripe-managed": {
+      "id": "stripe-managed",
+      "name": "Stripe Managed Payments",
+      "shortName": "Stripe Managed",
+      "tagline": "Official Stripe MoR migration path (1.5% promo until Dec 1, 2027, then 3.5% + card fees)",
+      "officialPricingUrl": "https://www.lemonsqueezy.com/migration",
+      "lastVerified": "2026-12-30",
+      "pricingModel": "stripe-managed-promo",
+      "promoMorPct": 0.015,
+      "standardMorPct": 0.035,
+      "promoMonthsInYear1": 11,
+      "stripeCardPct": 0.029,
+      "stripeCardFixedUsd": 0.3,
+      "intlSurchargePct": 0.015,
+      "paypalSurchargePct": 0.0,
+      "appliesToGrossWithTax": true,
+      "supportsPaypalSubscriptions": false,
+      "hasBuiltInAffiliates": false,
+      "hasBuiltInLicenses": false,
+      "hasFileHosting": false,
+      "countryCoverage": "~37 supported countries only",
+      "bestFor": "US/EU SaaS founders already on Stripe who want official card-subscription transfer and do not rely on PayPal or built-in affiliates.",
+      "migrationCaveats": [
+        "1.5% promo MoR fee reverts to 3.5% (+ 2.9% + $0.30 card fee = 6.4%+ total) on December 1, 2027.",
+        "PayPal subscriptions DO NOT transfer and require customers to re-subscribe with a card.",
+        "Built-in Lemon Squeezy affiliate tracking, license keys, and file delivery are NOT included — you must add Dub, FirstPromoter, or Rewardful.",
+        "Eligibility restricted to ~37 supported countries and qualifying digital products."
+      ],
+      "webhookHeader": "Stripe-Signature",
+      "signatureScheme": "HMAC-SHA256 timestamped v1 signature (Stripe SDK constructEvent)"
+    },
+    "polar": {
+      "id": "polar",
+      "name": "Polar.sh",
+      "shortName": "Polar.sh",
+      "tagline": "Developer-first MoR with tiered volume plans, native license keys & GitHub/Discord benefits",
+      "officialPricingUrl": "https://polar.sh/docs/merchant-of-record/fees",
+      "lastVerified": "2026-12-30",
+      "pricingModel": "tiered-mor",
+      "tiers": [
+        { "name": "Starter", "monthlyFeeUsd": 0, "pct": 0.05, "fixedUsd": 0.5 },
+        { "name": "Pro", "monthlyFeeUsd": 20, "pct": 0.038, "fixedUsd": 0.4 },
+        { "name": "Growth", "monthlyFeeUsd": 100, "pct": 0.036, "fixedUsd": 0.35 },
+        { "name": "Scale", "monthlyFeeUsd": 400, "pct": 0.034, "fixedUsd": 0.3 }
+      ],
+      "intlSurchargePct": 0.015,
+      "paypalSurchargePct": 0.0,
+      "appliesToGrossWithTax": true,
+      "supportsPaypalSubscriptions": false,
+      "hasBuiltInAffiliates": false,
+      "hasBuiltInLicenses": true,
+      "hasFileHosting": true,
+      "countryCoverage": "Global developer payouts via Stripe Connect",
+      "bestFor": "Indie hackers, open-source maintainers, and AI SaaS builders needing native license keys, file downloads, and scaling discounts.",
+      "migrationCaveats": [
+        "Adds +1.5% on non-US international cards; Starter tier starts at 5% + $0.50 (drops to 3.8% + $0.40 on $20/mo Pro plan).",
+        "Pairs cleanly with Dub Partners or FirstPromoter for affiliate programs.",
+        "PayPal subscriptions from Lemon Squeezy still require customer re-authorization."
+      ],
+      "webhookHeader": "webhook-signature",
+      "signatureScheme": "Standard Webhooks spec (webhook-id + webhook-timestamp + webhook-signature HMAC-SHA256)"
+    },
+    "creem": {
+      "id": "creem",
+      "name": "Creem.io",
+      "shortName": "Creem.io",
+      "tagline": "Flat 3.9% + $0.40 MoR with zero international card surcharge, built-in license keys & affiliate split",
+      "officialPricingUrl": "https://www.creem.io/pricing",
+      "lastVerified": "2026-12-30",
+      "pricingModel": "flat-mor",
+      "basePct": 0.039,
+      "fixedFeeUsd": 0.4,
+      "intlSurchargePct": 0.0,
+      "paypalSurchargePct": 0.0,
+      "builtInAffiliateSurchargePct": 0.02,
+      "payoutPct": 0.01,
+      "payoutMinUsd": 7,
+      "appliesToGrossWithTax": true,
+      "supportsPaypalSubscriptions": false,
+      "hasBuiltInAffiliates": true,
+      "hasBuiltInLicenses": true,
+      "hasFileHosting": true,
+      "countryCoverage": "Global MoR (100+ supported merchant countries, Wise & bank wire payouts)",
+      "bestFor": "Global micro-SaaS and Chrome extension founders outside Stripe Managed's 37 countries who want lowest flat headline fees and built-in licenses.",
+      "migrationCaveats": [
+        "Bank wire payouts charge $7 or 1% (whichever is higher) — batch withdrawals above $700 to hold payout cost at 1%.",
+        "Built-in affiliate program charges roughly +2% on affiliate-referred sales instead of a fixed monthly SaaS subscription.",
+        "Rate applies to total checkout amount including tax."
+      ],
+      "webhookHeader": "creem-signature",
+      "signatureScheme": "HMAC-SHA256 hex digest over raw request body"
+    },
+    "paddle": {
+      "id": "paddle",
+      "name": "Paddle",
+      "shortName": "Paddle",
+      "tagline": "All-inclusive 5% + $0.50 enterprise-grade MoR with native PayPal & zero international surcharges",
+      "officialPricingUrl": "https://www.paddle.com/pricing",
+      "lastVerified": "2026-12-30",
+      "pricingModel": "flat-mor",
+      "basePct": 0.05,
+      "fixedFeeUsd": 0.5,
+      "intlSurchargePct": 0.0,
+      "paypalSurchargePct": 0.0,
+      "appliesToGrossWithTax": false,
+      "supportsPaypalSubscriptions": true,
+      "hasBuiltInAffiliates": false,
+      "hasBuiltInLicenses": false,
+      "hasFileHosting": false,
+      "countryCoverage": "Global MoR across 200+ buyer regions with native PayPal checkout",
+      "bestFor": "B2B SaaS with high EU/international card share and heavy PayPal usage that want predictable all-in 5% + $0.50 fees.",
+      "migrationCaveats": [
+        "No built-in affiliate tracking or license key vault — pair with Rewardful, FirstPromoter, or Dub Partners.",
+        "Strict domain and product compliance onboarding review before live checkout activation.",
+        "Existing Lemon Squeezy PayPal billing agreements still require buyers to re-authorize on Paddle PayPal."
+      ],
+      "webhookHeader": "Paddle-Signature",
+      "signatureScheme": "HMAC-SHA256 over `${ts}:${rawBody}` compared against h1 signature"
+    },
+    "dodo-payments": {
+      "id": "dodo-payments",
+      "name": "Dodo Payments",
+      "shortName": "Dodo Payments",
+      "tagline": "4% + $0.40 MoR built for global & India/emerging-market SaaS founders with native license keys",
+      "officialPricingUrl": "https://dodopayments.com/pricing",
+      "lastVerified": "2026-12-30",
+      "pricingModel": "flat-mor",
+      "basePct": 0.04,
+      "fixedFeeUsd": 0.4,
+      "intlSurchargePct": 0.015,
+      "paypalSurchargePct": 0.03,
+      "subscriptionSurchargePct": 0.005,
+      "appliesToGrossWithTax": true,
+      "supportsPaypalSubscriptions": true,
+      "hasBuiltInAffiliates": false,
+      "hasBuiltInLicenses": true,
+      "hasFileHosting": true,
+      "countryCoverage": "Global MoR including India/UPI and emerging markets",
+      "bestFor": "Founders in India and global emerging markets who need MoR tax compliance, local payment methods, and native license keys.",
+      "migrationCaveats": [
+        "Surcharges stack: +1.5% international cards, +0.5% recurring subscriptions, and +3% PayPal/BNPL.",
+        "Payouts under $1,000 incur a $5 fee; chargebacks cost $30.",
+        "No native multi-tier affiliate portal — pair with Dub Partners or FirstPromoter."
+      ],
+      "webhookHeader": "webhook-signature",
+      "signatureScheme": "Standard Webhooks HMAC-SHA256 signature verification"
+    }
+  },
+  "affiliateTools": {
+    "dub": {
+      "id": "dub",
+      "name": "Dub Partners (Dub.co)",
+      "officialPricingUrl": "https://dub.co/pricing",
+      "lastVerified": "2026-12-30",
+      "recommendedByLemonSqueezy": true,
+      "commissionPolicy": "30% recurring for 12 months",
+      "payoutFeePct": 0.05,
+      "tiers": [
+        { "name": "Business", "monthlyUsd": 90, "annualMonthlyUsd": 81, "maxAnnualPayoutUsd": 30000 },
+        { "name": "Advanced", "monthlyUsd": 300, "annualMonthlyUsd": 270, "maxAnnualPayoutUsd": 180000 }
+      ],
+      "bestFor": "Teams migrating off Lemon Squeezy affiliates onto Stripe Managed or Polar with one-click affiliate import and automated global payouts."
+    },
+    "firstpromoter": {
+      "id": "firstpromoter",
+      "name": "FirstPromoter",
+      "officialPricingUrl": "https://firstpromoter.com/pricing",
+      "lastVerified": "2026-12-30",
+      "recommendedByLemonSqueezy": false,
+      "commissionPolicy": "25%–35% recurring for 12 months",
+      "payoutFeePct": 0.0,
+      "tiers": [
+        { "name": "Starter", "monthlyUsd": 49, "annualMonthlyUsd": 40.83, "maxMonthlyAffRevUsd": 5000 },
+        { "name": "Business", "monthlyUsd": 99, "annualMonthlyUsd": 82.5, "maxMonthlyAffRevUsd": 15000 },
+        { "name": "Enterprise", "monthlyUsd": 149, "annualMonthlyUsd": 124.17, "maxMonthlyAffRevUsd": 1000000 }
+      ],
+      "bestFor": "SaaS teams on Stripe or Paddle wanting flat revenue-cap pricing ($49/mo) with 0% payout markup and Wise/PayPal payout workflows."
+    },
+    "rewardful": {
+      "id": "rewardful",
+      "name": "Rewardful",
+      "officialPricingUrl": "https://www.rewardful.com/pricing",
+      "lastVerified": "2026-12-30",
+      "recommendedByLemonSqueezy": false,
+      "commissionPolicy": "25% recurring for 12 months",
+      "payoutFeePct": 0.0,
+      "tiers": [
+        { "name": "Starter", "monthlyUsd": 49, "annualMonthlyUsd": 49, "maxMonthlyAffRevUsd": 7500 },
+        { "name": "Growth", "monthlyUsd": 99, "annualMonthlyUsd": 99, "maxMonthlyAffRevUsd": 15000 },
+        { "name": "Enterprise", "monthlyUsd": 149, "annualMonthlyUsd": 149, "maxMonthlyAffRevUsd": 1000000 }
+      ],
+      "bestFor": "Stripe and Paddle SaaS businesses needing fast 15-minute setup, $7,500/mo starter cap, and 0% transaction fees."
+    }
+  }
+}
