@@ -47,10 +47,10 @@
     },
     "firstpromoter": {
       "ctaLabel": "Try FirstPromoter (14-Day Free Trial)",
-      "url": "https://firstpromoter.com/?ref=lemonswitch",
-      "network": "FirstPromoter Affiliate (25%-35% 12m -> Wise)",
+      "url": "https://firstpromoter.com/?fpr=0s5zpn",
+      "network": "FirstPromoter Partner Tier (25% recurring 12m)",
       "isSponsored": true,
-      "isPlaceholder": true
+      "isPlaceholder": false
     },
     "rewardful": {
       "ctaLabel": "Try Rewardful (14-Day Free Trial)",
